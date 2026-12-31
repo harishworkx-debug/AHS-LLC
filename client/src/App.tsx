@@ -1338,8 +1338,8 @@ function Detail({ slug }: { slug: string }) {
 
   const serviceMetaMap: Record<string, { title: string; desc: string }> = {
     "ac-repair-ocala": {
-      title: "AC Repair in Ocala, FL | AHS, LLC.",
-      desc: "Is your air conditioner blowing warm air or struggling to cool your home? Contact AHS, LLC. for AC troubleshooting and repair in Ocala, FL.",
+      title: "AC Repair Ocala, FL | Air Conditioning Repair | AHS, LLC.",
+      desc: `Need AC repair in Ocala, FL? Contact AHS, LLC. for air conditioning troubleshooting, cooling system repairs and professional HVAC service. Call ${PHONE}.`,
     },
     "ac-installation-ocala": {
       title: "AC Installation Ocala FL | Air Conditioner Replacement | AHS Heating & Air",
@@ -1424,7 +1424,11 @@ function Detail({ slug }: { slug: string }) {
     <>
       <PageHero
         eyebrow="AHS, LLC. · Ocala, FL"
-        title={`${name} in Ocala, Florida`}
+        title={
+          normalizedSlug === "ac-repair-ocala"
+            ? "AC Repair in Ocala, FL – Reliable Air Conditioning Service"
+            : `${name} in Ocala, Florida`
+        }
         text={srv.tagline}
         image={path.includes("installation") ? installation : technician}
       />
@@ -1465,6 +1469,20 @@ function Detail({ slug }: { slug: string }) {
                 </div>
               ))}
             </div>
+
+            {normalizedSlug === "ac-repair-ocala" && (
+              <>
+                <h2>Why Florida Weather Puts Extra Demand on AC Systems</h2>
+                <p style={{ marginBottom: "16px" }}>
+                  Central Florida's long cooling season, high summer heat, and persistent humidity mean Ocala air conditioners run far more hours per year than systems in milder climates. Continuous operation accelerates wear on capacitors, contactors, blower motors, and condensate drain lines—making timely air conditioner troubleshooting essential to prevent sudden breakdowns.
+                </p>
+
+                <h2>Residential Air Conditioning Repair &amp; Why Choose AHS, LLC.</h2>
+                <p style={{ marginBottom: "24px" }}>
+                  With over {SITE_CONFIG.experienceYears} years of hands-on HVAC experience in Marion County and {SITE_CONFIG.licenseFull}, AHS, LLC. focuses on accurate diagnostics, clear communication, and durable residential AC repair without high-pressure sales tactics.
+                </p>
+              </>
+            )}
 
             <h2>Repair or Replace Your {name.includes("AC") || name.includes("Air") ? "Air Conditioner" : "System"}?</h2>
             <p style={{ marginBottom: "16px" }}>

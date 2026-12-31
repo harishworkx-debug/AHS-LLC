@@ -30,36 +30,36 @@ const today = new Date().toISOString().split('T')[0];
 
 let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
 
-const addUrl = (loc, priority, changefreq = "weekly") => {
+const addUrl = (loc) => {
   const url = loc === "/" ? "https://www.ahsheatingair.com/" : `https://www.ahsheatingair.com${loc}`;
-  xml += `  <url>\n    <loc>${url}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>\n`;
+  xml += `  <url>\n    <loc>${url}</loc>\n    <lastmod>${today}</lastmod>\n  </url>\n`;
 };
 
 // Core Pages (7 URLs)
-addUrl("/", "1.0", "daily");
-addUrl("/services", "0.9", "weekly");
-addUrl("/service-areas", "0.9", "weekly");
-addUrl("/reviews", "0.8", "weekly");
-addUrl("/about", "0.7", "monthly");
-addUrl("/contact", "0.8", "monthly");
-addUrl("/faq", "0.8", "weekly");
+addUrl("/");
+addUrl("/services");
+addUrl("/service-areas");
+addUrl("/reviews");
+addUrl("/about");
+addUrl("/contact");
+addUrl("/faq");
 
 // Main Ocala Service Pages (10 URLs)
 services.forEach(s => {
-  addUrl("/" + s, "0.85", "weekly");
+  addUrl("/" + s);
 });
 
 // Service-Location Pages (100 URLs: 10 services x 10 communities)
 areas.forEach(a => {
   services.forEach(s => {
     const slug = "/" + s.replace("-ocala", "-" + a);
-    addUrl(slug, "0.80", "weekly");
+    addUrl(slug);
   });
 });
 
 // Community / Service Area Landing Pages (10 URLs)
 areas.forEach(a => {
-  addUrl("/" + a, "0.80", "weekly");
+  addUrl("/" + a);
 });
 
 xml += `</urlset>\n`;

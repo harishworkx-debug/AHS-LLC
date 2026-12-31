@@ -350,10 +350,10 @@ export const SERVICES: Record<string, ServiceInfo> = {
       { title: "Comprehensive System Performance Audit", desc: "We measure supply/return air temperature split, inspect duct static pressure, and deliver a transparent health report on your equipment." }
     ],
     problemTemplates: [
-      { title: "Preventing Unexpected Summer Breakdowns", desc: "Over 85% of mid-summer cooling failures stem from weak capacitors, dirty coils, or clogged drain lines that could have been caught during a tune-up." },
-      { title: "Restoring Lost Efficiency & Airflow", desc: "Dirty evaporator and condenser coils force cooling systems to run 20–30% longer to achieve the same temperature, driving up electric bills." },
-      { title: "Protecting Against Drain Pan Overflows", desc: "Florida's intense humidity produces gallons of water daily; unmaintained drain lines breed algae slime that causes ceiling and flooring water damage." },
-      { title: "Extending Equipment Operating Lifespan", desc: "Regular seasonal maintenance prevents premature compressor burnout, helping Florida systems last 12–15 years rather than failing at 8–10 years." }
+      { title: "Preventing Unexpected Summer Breakdowns", desc: "Many mid-summer cooling failures stem from weak capacitors, dirty coils, or clogged drain lines that can be caught early during a seasonal tune-up." },
+      { title: "Restoring Lost Efficiency & Airflow", desc: "Dirty evaporator and condenser coils force cooling systems to run longer to achieve the same indoor temperature, increasing wear and energy usage." },
+      { title: "Protecting Against Drain Pan Overflows", desc: "Florida's intense humidity produces significant condensation daily; unmaintained drain lines can develop algae buildup that causes water leaks or float-switch shutoffs." },
+      { title: "Supporting Long-Term Equipment Reliability", desc: "Regular seasonal maintenance helps prevent premature compressor strain and supports reliable, efficient system operation over time." }
     ]
   },
   "thermostat-service": {
